@@ -1,5 +1,5 @@
 {
-  "flowseal": "1.10.3",
+  "flowseal": "1.10.4",
   "default": "alt11",
   "strategies": [
     {
@@ -207,12 +207,12 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейки stun2, max.ru ×8, multisplit seqovl 664, fooling ts",
+          "Сайты: фейки stun2, sferum.ru ×8, multisplit seqovl 664, fooling ts",
           "QUIC: фейк ×11",
           "Голос Discord: фейк ×6"
         ],
         "en": [
-          "Sites: fakes stun2, max.ru ×8, multisplit seqovl 664, fooling ts",
+          "Sites: fakes stun2, sferum.ru ×8, multisplit seqovl 664, fooling ts",
           "QUIC: fake ×11",
           "Discord voice: fake ×6"
         ]
@@ -225,12 +225,12 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейки stun, max.ru ×8, multisplit seqovl 664, fooling ts",
+          "Сайты: фейки stun, sferum.ru ×8, multisplit seqovl 664, fooling ts",
           "QUIC: фейк ×11",
           "Голос Discord: фейк ×3"
         ],
         "en": [
-          "Sites: fakes stun, max.ru ×8, multisplit seqovl 664, fooling ts",
+          "Sites: fakes stun, sferum.ru ×8, multisplit seqovl 664, fooling ts",
           "QUIC: fake ×11",
           "Discord voice: fake ×3"
         ]
@@ -261,12 +261,12 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейк max.ru ×4, multisplit seqovl 480, fooling ts",
+          "Сайты: фейк sferum.ru ×4, multisplit seqovl 480, fooling ts",
           "QUIC: фейк ×11",
           "Голос Discord: фейк ×4"
         ],
         "en": [
-          "Sites: fake max.ru ×4, multisplit seqovl 480, fooling ts",
+          "Sites: fake sferum.ru ×4, multisplit seqovl 480, fooling ts",
           "QUIC: fake ×11",
           "Discord voice: fake ×4"
         ]
@@ -387,12 +387,12 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейки stun2, max.ru ×6, fooling ts",
+          "Сайты: фейки stun2, sferum.ru ×6, fooling ts",
           "QUIC: фейк ×6",
           "Голос Discord: фейк ×6"
         ],
         "en": [
-          "Sites: fakes stun2, max.ru ×6, fooling ts",
+          "Sites: fakes stun2, sferum.ru ×6, fooling ts",
           "QUIC: fake ×6",
           "Discord voice: fake ×6"
         ]

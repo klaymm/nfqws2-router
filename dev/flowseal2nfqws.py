@@ -25,7 +25,7 @@ LISTS = {
 BLOBS = {
     "quic_initial_www_google_com.bin": "quic_google",
     "tls_clienthello_www_google_com.bin": "tls_google",
-    "tls_clienthello_max_ru.bin": "tls_max_ru",
+    "tls_clienthello_www_sferum_ru.bin": "tls_sferum",
     "tls_clienthello_4pda_to.bin": "tls_4pda",
     "tls_clienthello_sochi_park.bin": "tls_sochi_park",
     "stun.bin": "stun",
@@ -36,7 +36,7 @@ BLOBS = {
 BLOB_TITLES = {
     "quic_google": "QUIC google.com",
     "tls_google": "google.com",
-    "tls_max_ru": "max.ru",
+    "tls_sferum": "sferum.ru",
     "tls_4pda": "4pda.to",
     "tls_sochi_park": "sochi.park",
     "stun": "stun",
@@ -383,7 +383,7 @@ def fetch(url):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap = argparse.ArgumentParser()
     ap.add_argument("--tag", required=True, help="тег релиза Flowseal, например 1.10.3")
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "strategies"))
     args = ap.parse_args()
