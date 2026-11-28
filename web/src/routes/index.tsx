@@ -21,6 +21,7 @@ import {
   type StrategyInfo,
 } from '@/api/client';
 
+import { CustomStrategyDialog } from '@/components/CustomStrategyDialog';
 import { DevicesSection } from '@/components/DevicesSection';
 import { HelpTip } from '@/components/HelpTip';
 import { OutputLogDialog } from '@/components/OutputLogDialog';
@@ -40,7 +41,7 @@ const groupOf = (title: string) =>
 function groupStrategies(list: StrategyInfo[]) {
   const groups = new Map<string, StrategyInfo[]>();
   for (const s of list) {
-    const g = groupOf(s.title);
+    const g = s.custom ? 'custom' : groupOf(s.title);
     groups.set(g, [...(groups.get(g) ?? []), s]);
   }
   return [...groups.entries()];
@@ -52,22 +53,26 @@ function RouteComponent() {
   const { data: index } = useStrategies();
 
   const [selected, setSelected] = useState('');
+  const [editing, setEditing] = useState<StrategyInfo | null>(null);
   const [output, setOutput] = useState<boolean | string>(false);
 
-  if (!status || !index) {
+  if (!status || status.status !== 0 || !index || index.status !== 0) {
     return null;
   }
 
   const current = status.strategy;
-  const value = selected || current || index.default;
+  const value =
+    [selected, current].find((id) =>
+      index.strategies.some((s) => s.id === id),
+    ) ?? index.default;
   const info = index.strategies.find((s) => s.id === value);
 
-  const groupLabel = (group: string) =>
-    group === 'general'
-      ? t('strategy.groups.general')
-      : group === 'EXP'
-        ? t('strategy.groups.exp')
-        : group;
+  const groupLabel = (group: string) => {
+    if (group === 'general') return t('strategy.groups.general');
+    if (group === 'EXP') return t('strategy.groups.exp');
+    if (group === 'custom') return t('strategy.custom.group');
+    return group;
+  };
 
   const apply = async () => {
     setOutput(true);
@@ -153,6 +158,17 @@ function RouteComponent() {
           >
             {t('strategy.apply')}
           </Button>
+
+          {info && (
+            <Button
+              variant="outlined"
+              disabled={status.busy || output === true}
+              onClick={() => setEditing(info)}
+              sx={{ flexShrink: 0 }}
+            >
+              {t(info.custom ? 'strategy.custom.edit' : 'strategy.custom.copy')}
+            </Button>
+          )}
         </Stack>
 
         {info && (
@@ -252,6 +268,20 @@ function RouteComponent() {
           {status.rules}
         </InfoRow>
       </Section>
+
+      {editing && (
+        <CustomStrategyDialog
+          strategy={editing}
+          active={editing.id === current}
+          busy={status.busy}
+          onClose={() => setEditing(null)}
+          onChange={async (id) => {
+            await invalidate(['strategies'], ['status'], ['log']);
+            setSelected(id);
+            setEditing(null);
+          }}
+        />
+      )}
 
       <OutputLogDialog
         content={output}

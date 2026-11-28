@@ -4,6 +4,7 @@ const TOOL = '/opt/bin/nfqws2-router';
 const STATE_DIR = '/opt/etc/nfqws2-router';
 const WEB_CONF = STATE_DIR . '/web.conf';
 const STRATEGIES_DIR = STATE_DIR . '/strategies';
+const CUSTOM_DIR = STATE_DIR . '/custom-strategies';
 const LISTS_DIR = '/opt/etc/nfqws2/lists';
 const LOG = '/opt/var/log/nfqws2-router.log';
 const LOCK = '/opt/var/run/nfqws2-router.lock';
@@ -65,6 +66,60 @@ function tool(string ...$args): array
   return run(TOOL . ' ' . implode(' ', array_map('escapeshellarg', $args)));
 }
 
+function tool_input(string $content, string ...$args): array
+{
+  $input = tmpfile();
+  if ($input === false) {
+    return ['status' => 1, 'error' => 'tool'];
+  }
+  if (fwrite($input, $content) !== strlen($content) || !rewind($input)) {
+    fclose($input);
+    return ['status' => 1, 'error' => 'tool'];
+  }
+
+  $process = proc_open([TOOL, ...$args], [$input, ['pipe', 'w'], ['redirect', 1]], $pipes);
+  fclose($input);
+  if (!is_resource($process)) {
+    return ['status' => 1, 'error' => 'tool'];
+  }
+
+  $output = stream_get_contents($pipes[1]);
+  fclose($pipes[1]);
+  $status = proc_close($process);
+  return ['status' => $status, 'output' => explode("\n", rtrim((string)$output))];
+}
+
+function custom_id(string $id): bool
+{
+  return strlen($id) <= 47 && preg_match('/\Acustom-[a-z0-9]+(?:-[a-z0-9]+)*\z/', $id) === 1;
+}
+
+function strategy_file(string $id): ?string
+{
+  $dir = str_starts_with($id, 'custom-') ? CUSTOM_DIR : STRATEGIES_DIR;
+  $valid = $dir === CUSTOM_DIR ? custom_id($id) : preg_match('/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/', $id) === 1;
+  return $valid && is_file("$dir/$id.conf") ? "$dir/$id.conf" : null;
+}
+
+function custom_strategies(): array
+{
+  $profiles = [];
+  foreach (glob(CUSTOM_DIR . '/custom-*.conf') ?: [] as $file) {
+    $id = basename($file, '.conf');
+    if (custom_id($id) && is_file($file)) {
+      $profiles[] = [
+        'id' => $id,
+        'title' => substr($id, 7),
+        'custom' => true,
+        'ts' => false,
+        'approximate' => false,
+        'description' => ['ru' => [], 'en' => []],
+      ];
+    }
+  }
+  return $profiles;
+}
+
 function list_path(string $name, bool $writable): string
 {
   $allowed = $writable ? PERSONAL_LISTS : array_merge(PERSONAL_LISTS, FLOWSEAL_LISTS);
@@ -115,14 +170,46 @@ function main(): void
 
     case 'strategies':
       $index = json_decode((string)@file_get_contents(STRATEGIES_DIR . '/index.json'), true);
-      respond(is_array($index) ? ['status' => 0] + $index : ['status' => 1, 'error' => 'strategies']);
+      if (!is_array($index['strategies'] ?? null)) {
+        respond(['status' => 1, 'error' => 'strategies']);
+      }
+      $index['strategies'] = array_merge($index['strategies'], custom_strategies());
+      respond(['status' => 0] + $index);
 
     case 'strategy_set':
       $id = param('id');
-      if (!preg_match('/^[a-z0-9-]+$/', $id) || !is_file(STRATEGIES_DIR . "/$id.conf")) {
+      if (strategy_file($id) === null) {
         respond(['status' => 1, 'error' => 'strategy'], 400);
       }
       respond(tool('strategy', $id));
+
+    case 'strategy_config':
+      $path = strategy_file(param('id'));
+      $config = $path !== null ? @file_get_contents($path) : false;
+      if ($config === false || !preg_match('/\ATCP_PORTS=([0-9,:]+)\nUDP_PORTS=([0-9,:]+)\nNFQWS_ARGS_CUSTOM="([^"]*)"\n\z/', $config, $parts)) {
+        respond(['status' => 1, 'error' => 'strategy'], 400);
+      }
+      respond(['status' => 0, 'tcp' => $parts[1], 'udp' => $parts[2], 'args' => $parts[3]]);
+
+    case 'strategy_create':
+    case 'strategy_save':
+      $id = param('id');
+      $tcp = param('tcp');
+      $udp = param('udp');
+      $args = param('args');
+      if (!custom_id($id) || strlen($tcp) > 91 || strlen($udp) > 91 || strlen($args) > 32768 ||
+          !preg_match('/\A[0-9,:]+\z/', $tcp) || !preg_match('/\A[0-9,:]+\z/', $udp)) {
+        respond(['status' => 1, 'error' => 'strategy'], 400);
+      }
+      $mode = $cmd === 'strategy_create' ? '--create-custom' : '--save-custom';
+      respond(tool_input($args, 'strategy', $mode, $id, $tcp, $udp));
+
+    case 'strategy_delete':
+      $id = param('id');
+      if (!custom_id($id)) {
+        respond(['status' => 1, 'error' => 'strategy'], 400);
+      }
+      respond(tool('strategy', '--delete-custom', $id));
 
     case 'policies':
       $result = tool('policy', '--list');

@@ -58,6 +58,25 @@
     "approx_help": "Approximate translation: zapret2 has no altorder mode for hostfakesplit, the usual order is used.",
     "ts_short": "Fakes need TCP timestamps",
     "approx_short": "Approximate translation",
+    "custom": {
+      "group": "Custom strategies",
+      "title": "New strategy",
+      "copy": "Create a copy",
+      "edit": "Edit",
+      "loading": "Loading strategy options",
+      "load_error": "Could not load the strategy options.",
+      "name": "Name",
+      "name_help": "Up to 40 lowercase Latin letters, digits and hyphens.",
+      "tcp": "TCP ports",
+      "udp": "UDP ports",
+      "ports_help": "Separate ports with commas and range boundaries with a colon. For example, 443,50000:50100.",
+      "args": "nfqws2 options",
+      "args_help": "Enter zapret2 options separated by spaces or newlines. Use the lists, binary data and Lua functions included in the build.",
+      "save_apply": "Save and apply",
+      "delete": "Delete",
+      "confirm_delete": "Delete custom strategy?",
+      "operation_error": "Could not change the strategy."
+    },
     "groups": {
       "general": "general and ALT",
       "exp": "Experimental"

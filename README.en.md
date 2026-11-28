@@ -12,6 +12,7 @@ The bypass runs on the router itself, nothing needs to be installed on phones an
 
 - **Bypass on the router** - Discord (including voice channels) and YouTube work on all devices in the network
 - **Flowseal strategies** - including the new ALT14, FAKE TLS AUTO ALT4, YouTube WS and WS2
+- **Custom strategies** - copy profiles and edit nfqws2 ports and options in the web interface
 - **Web interface** - change the strategy, add your own sites to `user.list`, set a password and turn on auto-update, unclear places have "?" hints
 - **Device selection** - all devices, only devices from the router's access policy, or all except them
 - **`nfqws2-router` command** - the same over SSH
@@ -40,6 +41,8 @@ nfqws2-router password off        log in without a password if it is forgotten
 ```
 
 Which devices to process is chosen on the "Strategy" tab: all, only devices from the router's access policy, or all except them. Do not edit the config by hand, the build overwrites it.
+
+To set up a custom strategy, select a preset on the "Strategy" tab and choose "Create a copy". Give the profile a name, edit the ports and zapret2 options, save it and select "Apply". Custom profiles are kept across updates. When editing the active strategy, "Save and apply" checks the new configuration and restores the previous one if nfqws2 fails to start. The editor supports zapret2 profile options and the lists, binary data and Lua functions included in the build.
 
 ## Updating and removal
 

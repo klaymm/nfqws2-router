@@ -24,6 +24,7 @@ export type StrategyInfo = {
   title: string;
   ts: boolean;
   approximate: boolean;
+  custom?: boolean;
   description: { ru: string[]; en: string[] };
 };
 
@@ -31,6 +32,13 @@ export type Strategies = {
   flowseal: string;
   default: string;
   strategies: StrategyInfo[];
+};
+
+export type StrategyConfig = {
+  status: number;
+  tcp: string;
+  udp: string;
+  args: string;
 };
 
 export type RunResult = { status: number; output?: string[]; error?: string };
@@ -78,7 +86,14 @@ export const useStrategies = () =>
   useQuery({
     queryKey: ['strategies'],
     queryFn: () => api<Strategies & { status: number }>('strategies'),
-    staleTime: Infinity,
+    refetchInterval: 15000,
+  });
+
+export const useStrategyConfig = (id: string) =>
+  useQuery({
+    queryKey: ['strategy-config', id],
+    queryFn: () => api<StrategyConfig>('strategy_config', { id }),
+    gcTime: 0,
   });
 
 export const usePolicies = () =>
