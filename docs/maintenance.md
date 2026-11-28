@@ -6,8 +6,8 @@
 - `install.sh` - скачивает архив ветки `main` и запускает из него `nfqws2-flowseal install`.
 - `nfqws2.conf` - шаблон конфига. На место строки `@STRATEGY@` встаёт выбранная стратегия, `ISP_INTERFACE`, `IPV6_ENABLED` и `CONFIG_VERSION` берутся с роутера.
 - `strategies/` - стратегии Flowseal, переведённые на nfqws2, и `index.json` с их описаниями. Их пишет `dev/flowseal2nfqws.py`, как он переводит, описано в [strategies.md](strategies.md).
-- `build.conf` - версия сборки и версии пакетов, на которых она проверена.
-- `flowseal/` - списки и фейки Flowseal без изменений.
+- `build.conf` - версия сборки, тег Flowseal и минимальная версия пакета nfqws2-keenetic.
+- `flowseal/` - списки, фейки и Lua-файлы Flowseal.
 - `web/` - исходники веб-интерфейса (React), `www/` - он же собранный. Роутер берёт `www/` как есть, поэтому после правок в `web/` собранные файлы тоже коммитятся.
 - `etc/lighttpd.conf` - веб-сервер на порту 90 для интерфейса.
 
@@ -32,10 +32,9 @@ nfqws2-flowseal strategy --test-all
 
 ## Новая версия Flowseal
 
-1. Перевести стратегии: `python -I dev/flowseal2nfqws.py --tag 1.10.3` с номером нового релиза. Если скрипт встретил незнакомую опцию, список или фейк, он остановится и скажет, что дописать.
-2. Списки из `lists/` положить в `flowseal/lists/` с расширением `.list` и переводом строки в конце, новые фейки из `bin/` в `flowseal/blobs/`. Для нового фейка нужна строка `--blob` в шаблоне и запись в `BLOBS` у скрипта.
-3. В `build.conf` поменять `FLOWSEAL_VERSION` и поднять `BUILD_VERSION`.
-4. `dev/deploy.sh check`, `dev/deploy.sh apply`, `nfqws2-flowseal strategy --test-all`, проверить голос в Discord и YouTube, потом коммит в `main`.
+1. Запустить `python -I dev/flowseal2nfqws.py --tag 2.0.0-rc2` с тегом нового выпуска. Скрипт забирает исходники по SSH, пересобирает стратегии, списки и файлы для них. Для локальной копии нужного тега передать `--source <папка>`.
+2. В `build.conf` обновить `FLOWSEAL_VERSION` и поднять `BUILD_VERSION`.
+3. Выполнить `dev/deploy.sh check`, `dev/deploy.sh apply` и `nfqws2-flowseal strategy --test-all`. Проверить голос в Discord и воспроизведение видео на YouTube перед публикацией.
 
 ## Веб-интерфейс
 
@@ -53,8 +52,8 @@ npm run build
 
 1. Прочитать изменения: скрипт запуска (`etc/init.d/common`), конфиг по умолчанию (особенно `CONFIG_VERSION`), Lua-функции, которыми пользуются стратегии.
 2. Если нужно, поправить `nfqws2.conf` или утилиту.
-3. В `build.conf` записать новую версию пакета и поднять `BUILD_VERSION`.
-4. `dev/deploy.sh apply`: утилита сама снимет заморозку, обновит пакет (если в его репозитории лежит ровно эта версия), поставит сборку и заморозит пакет обратно.
+3. В `build.conf` записать минимальную версию пакета для сборки и поднять `BUILD_VERSION`.
+4. Выполнить `dev/deploy.sh apply`. Если установленный пакет старше минимальной версии, утилита обновит его из репозитория Entware и заморозит после установки сборки.
 5. `nfqws2-flowseal strategy --test-all`, проверить и сделать коммит в `main`.
 
 ## Номер версии

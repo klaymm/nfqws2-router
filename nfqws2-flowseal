@@ -167,19 +167,26 @@ has_netfilter() {
 }
 
 check_engine() {
+  local have avail held
   have=$(pkg_version "$ENGINE")
-  if [ "$have" = "$1" ]; then
+  if [ "$have" = "$1" ] || version_gt "$have" "$1"; then
     say "  $ENGINE $have"
     return 0
   fi
   avail=$(pkg_available "$ENGINE")
-  if [ "$avail" = "$1" ]; then
-    say "  $ENGINE $have -> $1"
-    opkg flag user "$ENGINE" > /dev/null 2>&1
-    opkg_net upgrade "$ENGINE" < /dev/null >> "$WORK/opkg.log" 2>&1 || { show_file "$WORK/opkg.log" 20; die "не удалось обновить $ENGINE"; }
-  else
-    warn "$ENGINE $have: сборка проверена на $1, в репозитории пакета ${avail:-его нет}. Оставляю как есть"
+  [ "$avail" = "$1" ] || version_gt "$avail" "$1" \
+    || die "нужен $ENGINE $1 или новее, установлен ${have:-нет}, в репозитории ${avail:-нет}"
+  say "  $ENGINE $have -> $avail"
+  pkg_held "$ENGINE" && held=1
+  opkg flag user "$ENGINE" > /dev/null 2>&1
+  if ! opkg_net upgrade "$ENGINE" < /dev/null >> "$WORK/opkg.log" 2>&1; then
+    [ -n "$held" ] && opkg flag hold "$ENGINE" > /dev/null 2>&1
+    show_file "$WORK/opkg.log" 20
+    die "не удалось обновить $ENGINE"
   fi
+  [ -n "$held" ] && opkg flag hold "$ENGINE" > /dev/null 2>&1
+  have=$(pkg_version "$ENGINE")
+  [ "$have" = "$1" ] || version_gt "$have" "$1" || die "не удалось установить $ENGINE $1 или новее"
 }
 
 ensure_packages() {
@@ -218,7 +225,9 @@ ensure_packages() {
 
 strategy_ids()     { grep -o '"id": *"[^"]*"' "$1/index.json" | sed 's/.*"\([^"]*\)"$/\1/'; }
 strategy_default() { sed -n 's/.*"default": *"\([^"]*\)".*/\1/p' "$1/index.json"; }
-strategy_title()   { sed -n '1s/^# \(.*\) из Flowseal.*/\1/p' "$1/$2.conf"; }
+strategy_title() {
+  awk -F'"' -v id="$2" '$2 == "id" { found = ($4 == id) } found && $2 == "title" { print $4; exit }' "$1/index.json"
+}
 
 pick_strategy() {
   s=$(setting STRATEGY)
@@ -295,12 +304,37 @@ dry_run() {
     validate_config && /opt/usr/bin/nfqws2 --dry-run $(_startup_args) ) > "$2" 2>&1
 }
 
-stage_build() {
+stage_assets() {
   STAGE=$WORK/stage
   mkdir -p "$STAGE/lists" "$STAGE/blobs"
+  cp "$1"/flowseal/lists/*.list "$STAGE/lists/" || die "не удалось скопировать списки"
+  cp "$1"/flowseal/blobs/*.bin "$STAGE/blobs/" || die "не удалось скопировать фейки"
+  if [ -d "$1/flowseal/lua" ]; then
+    mkdir -p "$STAGE/lua/flowseal"
+    cp "$1"/flowseal/lua/*.lua "$STAGE/lua/flowseal/" || die "не удалось скопировать файлы Lua"
+  fi
+}
+
+stage_build() {
+  stage_assets "$1"
   render_config "$1/nfqws2.conf" "$1/strategies/$2.conf" "$STAGE/nfqws2.conf"
-  cp "$1"/flowseal/lists/*.list "$STAGE/lists/"
-  cp "$1"/flowseal/blobs/*.bin "$STAGE/blobs/"
+}
+
+stage_personal() {
+  local p f
+  for p in $PERSONAL; do
+    f=$CONF_DIR/lists/$p
+    if [ -f "$f" ] && ! is_pkg_default "$f"; then
+      cp "$f" "$STAGE/lists/$p" || die "не удалось скопировать $p"
+    else
+      : > "$STAGE/lists/$p" || die "не удалось подготовить $p"
+    fi
+  done
+}
+
+stage_paths() {
+  sed -e "s#$CONF_DIR/lists/#$STAGE/lists/#g" -e "s#$CONF_DIR/blobs/#$STAGE/blobs/#g" \
+    -e "s#$CONF_DIR/lua/flowseal/#$STAGE/lua/flowseal/#g" "$1"
 }
 
 leftovers() {
@@ -309,8 +343,9 @@ leftovers() {
            "$CONF_DIR"/lua/zapret-obfs.lua* "$CONF_DIR"/lua/zapret-pcap.lua* "$CONF_DIR"/lua/zapret-tests.lua*; do
     [ -e "$f" ] && echo "$f"
   done
-  for f in "$CONF_DIR"/blobs/*; do
-    [ -e "$f" ] && [ ! -e "$STAGE/blobs/${f##*/}" ] && echo "$f"
+  for f in "$CONF_DIR"/blobs/* "$CONF_DIR"/lua/flowseal/*.lua; do
+    rel=${f#"$CONF_DIR"/}
+    [ -f "$f" ] && [ ! -f "$STAGE/$rel" ] && echo "$f"
   done
 }
 
@@ -335,8 +370,9 @@ show_diff() {
     diff -u "$CONF_DIR/nfqws2.conf" "$STAGE/nfqws2.conf"
   fi
 
-  step "Списки и фейки Flowseal"
-  for f in "$STAGE"/lists/*.list "$STAGE"/blobs/*; do
+  step "Файлы Flowseal"
+  for f in "$STAGE"/lists/*.list "$STAGE"/blobs/* "$STAGE"/lua/flowseal/*.lua; do
+    [ -f "$f" ] || continue
     rel=${f#"$STAGE"/}
     if cmp -s "$f" "$CONF_DIR/$rel"; then
       say "  $rel: совпадает"
@@ -378,16 +414,12 @@ show_diff() {
   if [ -n "$extra" ]; then echo "$extra" | sed 's/^/  /'; else say "  нет"; fi
 
   step "Пакет $ENGINE"
-  say "  стоит $(pkg_version "$ENGINE"), сборка проверена на $(build_value NFQWS2_KEENETIC_VERSION "$1/build.conf")"
+  say "  стоит $(pkg_version "$ENGINE"), сборке нужен $(build_value NFQWS2_KEENETIC_VERSION "$1/build.conf")"
 }
 
 apply_build() {
-  for p in $PERSONAL; do
-    f=$CONF_DIR/lists/$p
-    if [ -f "$f" ] && ! is_pkg_default "$f"; then cp "$f" "$STAGE/lists/$p"; else : > "$STAGE/lists/$p"; fi
-  done
-  sed -e "s#$CONF_DIR/lists/#$STAGE/lists/#g" -e "s#$CONF_DIR/blobs/#$STAGE/blobs/#g" \
-    "$STAGE/nfqws2.conf" > "$STAGE/dry-run.conf"
+  stage_personal
+  stage_paths "$STAGE/nfqws2.conf" > "$STAGE/dry-run.conf"
   chmod -R a+rX "$WORK"
 
   step "Проверка конфига"
@@ -398,8 +430,15 @@ apply_build() {
   say "  $(tail -n 1 "$WORK/dry-run.log")"
 
   step "Установка"
-  tar -czf "$WORK/previous.tar.gz" -C "${CONF_DIR%/*}" "${CONF_DIR##*/}"
+  tar -czf "$WORK/previous.tar.gz" -C "${CONF_DIR%/*}" "${CONF_DIR##*/}" \
+    || die "не удалось сохранить предыдущий конфиг"
   mkdir -p "$CONF_DIR/lists" "$CONF_DIR/blobs"
+  if [ -d "$STAGE/lua/flowseal" ]; then
+    mkdir -p "$CONF_DIR/lua/flowseal" &&
+      cp "$STAGE"/lua/flowseal/*.lua "$CONF_DIR/lua/flowseal/" &&
+      chmod a+rX "$CONF_DIR/lua/flowseal" "$CONF_DIR"/lua/flowseal/*.lua \
+      || die "не удалось установить файлы Lua"
+  fi
   cp "$STAGE"/blobs/* "$CONF_DIR/blobs/"
   for f in "$STAGE"/lists/*.list; do
     is_personal "${f##*/}" || cp "$f" "$CONF_DIR/lists/"
@@ -780,13 +819,22 @@ strategy_test_all() {
   fi
   [ -f "$dir/index.json" ] || die "не найдены стратегии в $dir"
   new_work
+  if [ -n "$1" ]; then
+    stage_assets "$1"
+    stage_personal
+  fi
   total=0
   failed=0
   for id in $(strategy_ids "$dir"); do
     total=$((total + 1))
-    render_config "$tpl" "$dir/$id.conf" "$WORK/$id.conf"
+    config=$WORK/$id.conf
+    render_config "$tpl" "$dir/$id.conf" "$config"
+    if [ -n "$1" ]; then
+      stage_paths "$config" > "$WORK/dry-run.conf"
+      config=$WORK/dry-run.conf
+    fi
     chmod -R a+rX "$WORK"
-    if dry_run "$WORK/$id.conf" "$WORK/$id.log"; then
+    if dry_run "$config" "$WORK/$id.log"; then
       say "  OK      $id"
     else
       failed=$((failed + 1))

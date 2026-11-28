@@ -1,5 +1,5 @@
 {
-  "flowseal": "1.10.4",
+  "flowseal": "2.0.0-rc2",
   "default": "alt11",
   "strategies": [
     {
@@ -9,14 +9,16 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: multisplit seqovl 568",
-          "QUIC: фейк ×6",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×6",
+          "Голос Discord - fake ×6",
+          "YouTube - multisplit",
+          "Сайты - multisplit"
         ],
         "en": [
-          "Sites: multisplit seqovl 568",
-          "QUIC: fake ×6",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×6",
+          "Discord voice - fake ×6",
+          "YouTube - multisplit",
+          "Sites - multisplit"
         ]
       }
     },
@@ -27,14 +29,16 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейки stun, google.com ×6, fakedsplit, fooling ts",
-          "QUIC: фейк ×6",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×4, fake ×1, send ×1",
+          "Голос Discord - fake ×6, fake ×3",
+          "YouTube - tls_client_hello_clone, fake ×5, fake ×3, fakedsplit",
+          "Сайты - fake ×6, fakedsplit ×6"
         ],
         "en": [
-          "Sites: fakes stun, google.com ×6, fakedsplit, fooling ts",
-          "QUIC: fake ×6",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×4, fake ×1, send ×1",
+          "Discord voice - fake ×6, fake ×3",
+          "YouTube - tls_client_hello_clone, fake ×5, fake ×3, fakedsplit",
+          "Sites - fake ×6, fakedsplit ×6"
         ]
       }
     },
@@ -45,14 +49,16 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: multisplit seqovl 652",
-          "QUIC: фейк ×6",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×6",
+          "Голос Discord - fake ×6",
+          "YouTube - multisplit",
+          "Сайты - multisplit"
         ],
         "en": [
-          "Sites: multisplit seqovl 652",
-          "QUIC: fake ×6",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×6",
+          "Discord voice - fake ×6",
+          "YouTube - multisplit",
+          "Sites - multisplit"
         ]
       }
     },
@@ -60,17 +66,19 @@
       "id": "alt3",
       "title": "general (ALT3)",
       "ts": true,
-      "approximate": true,
+      "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейк TLS по умолчанию ×1, hostfakesplit (ya.ru), fooling ts",
-          "QUIC: фейк ×6",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×6",
+          "Голос Discord - fake ×6",
+          "YouTube - fake, hostfakesplit",
+          "Сайты - fake, hostfakesplit"
         ],
         "en": [
-          "Sites: fake default TLS ×1, hostfakesplit (ya.ru), fooling ts",
-          "QUIC: fake ×6",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×6",
+          "Discord voice - fake ×6",
+          "YouTube - fake, hostfakesplit",
+          "Sites - fake, hostfakesplit"
         ]
       }
     },
@@ -81,14 +89,16 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейки stun, google.com ×6, multisplit, fooling badseq",
-          "QUIC: фейк ×6",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×2, fake ×1, udplen",
+          "Голос Discord - fake ×6",
+          "YouTube - fake ×6, multisplit",
+          "Сайты - fake ×6, multisplit"
         ],
         "en": [
-          "Sites: fakes stun, google.com ×6, multisplit, fooling badseq",
-          "QUIC: fake ×6",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×2, fake ×1, udplen",
+          "Discord voice - fake ×6",
+          "YouTube - fake ×6, multisplit",
+          "Sites - fake ×6, multisplit"
         ]
       }
     },
@@ -99,14 +109,14 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Все сайты: syndata, multidisorder",
-          "QUIC: фейк ×6",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×5, fake ×1, udplen",
+          "Голос Discord - fake ×6, fake ×1",
+          "Сайты - syndata, fake ×7, fake ×3, multidisorder"
         ],
         "en": [
-          "All sites: syndata, multidisorder",
-          "QUIC: fake ×6",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×5, fake ×1, udplen",
+          "Discord voice - fake ×6, fake ×1",
+          "Sites - syndata, fake ×7, fake ×3, multidisorder"
         ]
       }
     },
@@ -117,14 +127,16 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: multisplit seqovl 681",
-          "QUIC: фейк ×6",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×6",
+          "Голос Discord - fake ×6",
+          "YouTube - multisplit",
+          "Сайты - multisplit"
         ],
         "en": [
-          "Sites: multisplit seqovl 681",
-          "QUIC: fake ×6",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×6",
+          "Discord voice - fake ×6",
+          "YouTube - multisplit",
+          "Sites - multisplit"
         ]
       }
     },
@@ -135,14 +147,16 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: multisplit seqovl 679",
-          "QUIC: фейк ×6",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×6",
+          "Голос Discord - fake ×6",
+          "YouTube - multisplit",
+          "Сайты - multisplit"
         ],
         "en": [
-          "Sites: multisplit seqovl 679",
-          "QUIC: fake ×6",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×6",
+          "Discord voice - fake ×6",
+          "YouTube - multisplit",
+          "Sites - multisplit"
         ]
       }
     },
@@ -153,14 +167,16 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейк TLS по умолчанию ×6, fooling badseq",
-          "QUIC: фейк ×6",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×6",
+          "Голос Discord - fake ×6",
+          "YouTube - fake ×6",
+          "Сайты - fake ×6"
         ],
         "en": [
-          "Sites: fake default TLS ×6, fooling badseq",
-          "QUIC: fake ×6",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×6",
+          "Discord voice - fake ×6",
+          "YouTube - fake ×6",
+          "Sites - fake ×6"
         ]
       }
     },
@@ -171,14 +187,18 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: hostfakesplit (ozon.ru), fooling ts,md5sig",
-          "QUIC: фейк ×6",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×4, fake ×1, send ×1",
+          "Голос Discord - fake ×6",
+          "Видео YouTube - fake ×11, multisplit",
+          "YouTube - hostfakesplit ×4",
+          "Сайты - hostfakesplit ×4"
         ],
         "en": [
-          "Sites: hostfakesplit (ozon.ru), fooling ts,md5sig",
-          "QUIC: fake ×6",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×4, fake ×1, send ×1",
+          "Discord voice - fake ×6",
+          "YouTube video - fake ×11, multisplit",
+          "YouTube - hostfakesplit ×4",
+          "Sites - hostfakesplit ×4"
         ]
       }
     },
@@ -189,14 +209,16 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейки stun, 4pda.to ×6, fooling ts",
-          "QUIC: фейк ×6",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×6",
+          "Голос Discord - fake ×6",
+          "YouTube - fake ×6",
+          "Сайты - fake ×6"
         ],
         "en": [
-          "Sites: fakes stun, 4pda.to ×6, fooling ts",
-          "QUIC: fake ×6",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×6",
+          "Discord voice - fake ×6",
+          "YouTube - fake ×6",
+          "Sites - fake ×6"
         ]
       }
     },
@@ -207,14 +229,16 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейки stun2, sferum.ru ×8, multisplit seqovl 664, fooling ts",
-          "QUIC: фейк ×11",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×4, fake ×1, udplen",
+          "Голос Discord - fake ×6",
+          "YouTube - fake ×11, multisplit",
+          "Сайты - fake ×8, multisplit"
         ],
         "en": [
-          "Sites: fakes stun2, sferum.ru ×8, multisplit seqovl 664, fooling ts",
-          "QUIC: fake ×11",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×4, fake ×1, udplen",
+          "Discord voice - fake ×6",
+          "YouTube - fake ×11, multisplit",
+          "Sites - fake ×8, multisplit"
         ]
       }
     },
@@ -225,14 +249,16 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейки stun, sferum.ru ×8, multisplit seqovl 664, fooling ts",
-          "QUIC: фейк ×11",
-          "Голос Discord: фейк ×3"
+          "QUIC - fake ×11",
+          "Голос Discord - fake ×3",
+          "YouTube - hostfakesplit",
+          "Сайты - fake ×8, multisplit"
         ],
         "en": [
-          "Sites: fakes stun, sferum.ru ×8, multisplit seqovl 664, fooling ts",
-          "QUIC: fake ×11",
-          "Discord voice: fake ×3"
+          "QUIC - fake ×11",
+          "Discord voice - fake ×3",
+          "YouTube - hostfakesplit",
+          "Sites - fake ×8, multisplit"
         ]
       }
     },
@@ -240,17 +266,39 @@
       "id": "alt13",
       "title": "general (ALT13)",
       "ts": true,
-      "approximate": true,
+      "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейки sochi.park, stun2 ×5, hostfakesplit (mail.ru), fooling ts",
-          "QUIC: фейк ×11",
-          "Голос Discord: фейк ×5"
+          "QUIC - fake ×5, quic_upgrade",
+          "Голос Discord - fake ×5",
+          "YouTube - fake ×4, hostfakesplit, multidisorder",
+          "Сайты - fake ×5, hostfakesplit ×5"
         ],
         "en": [
-          "Sites: fakes sochi.park, stun2 ×5, hostfakesplit (mail.ru), fooling ts",
-          "QUIC: fake ×11",
-          "Discord voice: fake ×5"
+          "QUIC - fake ×5, quic_upgrade",
+          "Discord voice - fake ×5",
+          "YouTube - fake ×4, hostfakesplit, multidisorder",
+          "Sites - fake ×5, hostfakesplit ×5"
+        ]
+      }
+    },
+    {
+      "id": "alt14",
+      "title": "general (ALT14)",
+      "ts": false,
+      "approximate": false,
+      "description": {
+        "ru": [
+          "QUIC - fake ×6, fake ×1, udplen",
+          "Голос Discord - fake ×5, fake ×2",
+          "YouTube - fake ×7, multidisorder",
+          "Сайты - fake ×3, fake ×6, multidisorder"
+        ],
+        "en": [
+          "QUIC - fake ×6, fake ×1, udplen",
+          "Discord voice - fake ×5, fake ×2",
+          "YouTube - fake ×7, multidisorder",
+          "Sites - fake ×3, fake ×6, multidisorder"
         ]
       }
     },
@@ -261,14 +309,18 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейк sferum.ru ×4, multisplit seqovl 480, fooling ts",
-          "QUIC: фейк ×11",
-          "Голос Discord: фейк ×4"
+          "QUIC - fake ×4, fake ×1, send ×1",
+          "Голос Discord - fake ×6, fake ×1, udplen",
+          "Видео YouTube - fake ×11, multidisorder",
+          "YouTube - hostfakesplit",
+          "Сайты - fake ×4, multisplit"
         ],
         "en": [
-          "Sites: fake sferum.ru ×4, multisplit seqovl 480, fooling ts",
-          "QUIC: fake ×11",
-          "Discord voice: fake ×4"
+          "QUIC - fake ×4, fake ×1, send ×1",
+          "Discord voice - fake ×6, fake ×1, udplen",
+          "YouTube video - fake ×11, multidisorder",
+          "YouTube - hostfakesplit",
+          "Sites - fake ×4, multisplit"
         ]
       }
     },
@@ -279,14 +331,16 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейки 4 нулевых байта, TLS по умолчанию ×11, multidisorder, fooling badseq",
-          "QUIC: фейк ×11",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×2, fake ×1, udplen",
+          "Голос Discord - fake ×6, fake ×3",
+          "YouTube - fake ×11, multidisorder",
+          "Сайты - fake ×11, multidisorder"
         ],
         "en": [
-          "Sites: fakes 4 zero bytes, default TLS ×11, multidisorder, fooling badseq",
-          "QUIC: fake ×11",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×2, fake ×1, udplen",
+          "Discord voice - fake ×6, fake ×3",
+          "YouTube - fake ×11, multidisorder",
+          "Sites - fake ×11, multidisorder"
         ]
       }
     },
@@ -297,14 +351,16 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейк TLS по умолчанию ×8, fakedsplit, fooling badseq",
-          "QUIC: фейк ×11",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×3, fake ×2, send ×1",
+          "Голос Discord - fake ×6",
+          "YouTube - fake ×8, fakedsplit ×8",
+          "Сайты - fake ×8, fakedsplit ×8"
         ],
         "en": [
-          "Sites: fake default TLS ×8, fakedsplit, fooling badseq",
-          "QUIC: fake ×11",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×3, fake ×2, send ×1",
+          "Discord voice - fake ×6",
+          "YouTube - fake ×8, fakedsplit ×8",
+          "Sites - fake ×8, fakedsplit ×8"
         ]
       }
     },
@@ -315,14 +371,16 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейк TLS по умолчанию ×8, multisplit seqovl 681, fooling badseq",
-          "QUIC: фейк ×11",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×11",
+          "Голос Discord - fake ×6",
+          "YouTube - fake ×8, multisplit",
+          "Сайты - fake ×8, multisplit"
         ],
         "en": [
-          "Sites: fake default TLS ×8, multisplit seqovl 681, fooling badseq",
-          "QUIC: fake ×11",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×11",
+          "Discord voice - fake ×6",
+          "YouTube - fake ×8, multisplit",
+          "Sites - fake ×8, multisplit"
         ]
       }
     },
@@ -333,14 +391,36 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейк TLS по умолчанию ×8, multisplit seqovl 681, fooling ts",
-          "QUIC: фейк ×11",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×5, quic_upgrade",
+          "Голос Discord - fake ×6",
+          "YouTube - fake ×7, multisplit",
+          "Сайты - fake ×8, multisplit"
         ],
         "en": [
-          "Sites: fake default TLS ×8, multisplit seqovl 681, fooling ts",
-          "QUIC: fake ×11",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×5, quic_upgrade",
+          "Discord voice - fake ×6",
+          "YouTube - fake ×7, multisplit",
+          "Sites - fake ×8, multisplit"
+        ]
+      }
+    },
+    {
+      "id": "fake-tls-auto-alt4",
+      "title": "general (FAKE TLS AUTO ALT4)",
+      "ts": false,
+      "approximate": false,
+      "description": {
+        "ru": [
+          "QUIC - fake ×5, quic_upgrade",
+          "Голос Discord - fake ×6, fake ×3, fake",
+          "YouTube - fake ×6, fake ×5, multisplit",
+          "Сайты - fake ×11, multidisorder"
+        ],
+        "en": [
+          "QUIC - fake ×5, quic_upgrade",
+          "Discord voice - fake ×6, fake ×3, fake",
+          "YouTube - fake ×6, fake ×5, multisplit",
+          "Sites - fake ×11, multidisorder"
         ]
       }
     },
@@ -351,14 +431,16 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейк google.com ×6, fooling ts",
-          "QUIC: фейк ×6",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×6",
+          "Голос Discord - fake ×6",
+          "YouTube - hostfakesplit",
+          "Сайты - fake ×6"
         ],
         "en": [
-          "Sites: fake google.com ×6, fooling ts",
-          "QUIC: fake ×6",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×6",
+          "Discord voice - fake ×6",
+          "YouTube - hostfakesplit",
+          "Sites - fake ×6"
         ]
       }
     },
@@ -369,14 +451,16 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейки stun2, google.com ×6, fooling badseq",
-          "QUIC: фейк ×6",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×6",
+          "Голос Discord - fake ×6",
+          "YouTube - fake ×6",
+          "Сайты - fake ×6"
         ],
         "en": [
-          "Sites: fakes stun2, google.com ×6, fooling badseq",
-          "QUIC: fake ×6",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×6",
+          "Discord voice - fake ×6",
+          "YouTube - fake ×6",
+          "Sites - fake ×6"
         ]
       }
     },
@@ -387,14 +471,60 @@
       "approximate": false,
       "description": {
         "ru": [
-          "Сайты: фейки stun2, sferum.ru ×6, fooling ts",
-          "QUIC: фейк ×6",
-          "Голос Discord: фейк ×6"
+          "QUIC - fake ×6",
+          "Голос Discord - fake ×6",
+          "YouTube - fake ×6",
+          "Сайты - fake ×6"
         ],
         "en": [
-          "Sites: fakes stun2, sferum.ru ×6, fooling ts",
-          "QUIC: fake ×6",
-          "Discord voice: fake ×6"
+          "QUIC - fake ×6",
+          "Discord voice - fake ×6",
+          "YouTube - fake ×6",
+          "Sites - fake ×6"
+        ]
+      }
+    },
+    {
+      "id": "youtube-ws",
+      "title": "general (YouTube WS)",
+      "ts": false,
+      "approximate": true,
+      "description": {
+        "ru": [
+          "QUIC - fake ×6, fake ×1, udplen",
+          "Голос Discord - fake ×5, fake ×2",
+          "Видео YouTube - wssize_compensate, wssize, fake ×5, multidisorder",
+          "YouTube - fake ×7, multidisorder",
+          "Сайты - fake ×3, fake ×6, multidisorder"
+        ],
+        "en": [
+          "QUIC - fake ×6, fake ×1, udplen",
+          "Discord voice - fake ×5, fake ×2",
+          "YouTube video - wssize_compensate, wssize, fake ×5, multidisorder",
+          "YouTube - fake ×7, multidisorder",
+          "Sites - fake ×3, fake ×6, multidisorder"
+        ]
+      }
+    },
+    {
+      "id": "youtube-ws2",
+      "title": "general (YouTube WS2)",
+      "ts": true,
+      "approximate": true,
+      "description": {
+        "ru": [
+          "QUIC - fake ×4, fake ×1, udplen",
+          "Голос Discord - fake ×6",
+          "Видео YouTube - wssize_compensate, wssize, multidisorder",
+          "YouTube - fake ×11, multisplit",
+          "Сайты - fake ×8, multisplit"
+        ],
+        "en": [
+          "QUIC - fake ×4, fake ×1, udplen",
+          "Discord voice - fake ×6",
+          "YouTube video - wssize_compensate, wssize, multidisorder",
+          "YouTube - fake ×11, multisplit",
+          "Sites - fake ×8, multisplit"
         ]
       }
     }

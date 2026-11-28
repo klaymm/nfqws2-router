@@ -6,12 +6,12 @@
 
 A build of nfqws2 for Keenetic and Netcraze routers that makes Discord, including voice channels, and YouTube work through the router. nfqws2 is a program from the [zapret2](https://github.com/bol-van/zapret2) project: it modifies the first packets of a connection so that the provider's blocking system does not recognize the site.
 
-The bypass runs on the router itself, nothing needs to be installed on phones and computers. Inside are all the strategies and site lists from [Flowseal zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube), converted for zapret2. A strategy is a set of bypass techniques, ALT11 is enabled by default. The nfqws2 package comes from [nfqws2-keenetic](https://github.com/nfqws/nfqws2-keenetic), and the web interface is adapted from [nfqws-keenetic-web](https://github.com/nfqws/nfqws-keenetic-web).
+The bypass runs on the router itself, nothing needs to be installed on phones and computers. The build includes 26 strategies and site lists from the [Flowseal 2.0.0-rc2 pre-release](https://github.com/Flowseal/zapret-discord-youtube/releases/tag/2.0.0-rc2) for zapret2. A strategy is a set of bypass techniques, ALT11 is enabled by default. The nfqws2 package comes from [nfqws2-keenetic](https://github.com/nfqws/nfqws2-keenetic), and the web interface is adapted from [nfqws-keenetic-web](https://github.com/nfqws/nfqws-keenetic-web).
 
 ## Features
 
 - **Bypass on the router** - Discord (including voice channels) and YouTube work on all devices in the network
-- **Flowseal strategies** - all Flowseal strategies and site lists, ALT11 by default
+- **Flowseal strategies** - including the new ALT14, FAKE TLS AUTO ALT4, YouTube WS and WS2
 - **Web interface** - change the strategy, add your own sites to `user.list`, set a password and turn on auto-update, unclear places have "?" hints
 - **Device selection** - all devices, only devices from the router's access policy, or all except them
 - **`nfqws2-flowseal` command** - the same over SSH
@@ -47,8 +47,8 @@ A new version of the build is installed with `nfqws2-flowseal update`, and `nfqw
 
 ## Limitations
 
-The build has been tested only on Netcraze Ultra. The Game Filter from Flowseal is not carried over, ALT3 and ALT13 are converted approximately, details are in [docs/strategies.md](docs/strategies.md).
+The previous build was tested on Netcraze Ultra. Flowseal's Game Filter is disabled. Packet capture on the router limits TCP window compensation on long connections when using YouTube WS or WS2. [Strategy details](docs/strategies.md)
 
 ## License
 
-[MIT](LICENSE). The lists and fakes in `flowseal/` and the web interface in `web/` come from other projects and are distributed under their licenses (also MIT), the texts are in those folders.
+[MIT](LICENSE). The lists, fakes and Lua files in `flowseal/` and the web interface in `web/` come from other projects and are distributed under their licenses (also MIT), the texts are in those folders.

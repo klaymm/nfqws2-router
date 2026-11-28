@@ -6,12 +6,12 @@
 
 Сборка nfqws2 для роутеров Keenetic и Netcraze, с которой через роутер работают Discord, включая голосовые каналы, и YouTube. nfqws2 - программа из проекта [zapret2](https://github.com/bol-van/zapret2): она меняет первые пакеты соединения так, чтобы система блокировок провайдера не узнала сайт.
 
-Обход работает на самом роутере, на телефоны и компьютеры ничего ставить не нужно. Внутри все стратегии и списки сайтов из [Flowseal zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube), переделанные под zapret2. Стратегия - это набор приёмов обхода, по умолчанию включена ALT11. Пакет nfqws2 берётся из [nfqws2-keenetic](https://github.com/nfqws/nfqws2-keenetic), а веб-интерфейс переделан из [nfqws-keenetic-web](https://github.com/nfqws/nfqws-keenetic-web).
+Обход работает на самом роутере, на телефоны и компьютеры ничего ставить не нужно. В сборку входят 26 стратегий и списки сайтов из предварительного выпуска [Flowseal 2.0.0-rc2](https://github.com/Flowseal/zapret-discord-youtube/releases/tag/2.0.0-rc2) для zapret2. Стратегия - это набор приёмов обхода, по умолчанию включена ALT11. Пакет nfqws2 берётся из [nfqws2-keenetic](https://github.com/nfqws/nfqws2-keenetic), а веб-интерфейс переделан из [nfqws-keenetic-web](https://github.com/nfqws/nfqws-keenetic-web).
 
 ## Возможности
 
 - **Обход на роутере** - Discord (включая голосовые каналы) и YouTube работают на всех устройствах в сети
-- **Стратегии Flowseal** - все стратегии и списки сайтов Flowseal, по умолчанию ALT11
+- **Стратегии Flowseal** - в том числе новые ALT14, FAKE TLS AUTO ALT4, YouTube WS и WS2
 - **Веб-интерфейс** - смена стратегии, свои сайты в `user.list`, пароль и автообновление, у непонятных мест есть подсказки "?"
 - **Выбор устройств** - все, только устройства из политики доступа роутера или все, кроме них
 - **Команда `nfqws2-flowseal`** - то же самое по SSH
@@ -47,8 +47,8 @@ nfqws2-flowseal password off        входить без пароля, если
 
 ## Чего не умеет
 
-Сборка проверена только на Netcraze Ultra. Game Filter из Flowseal не перенесён, ALT3 и ALT13 переведены приближённо, подробности в [docs/strategies.md](docs/strategies.md).
+Предыдущая сборка проверялась на Netcraze Ultra. Game Filter из Flowseal отключён. В YouTube WS и WS2 компенсация окна TCP на длинных соединениях ограничена захватом пакетов на роутере. [Особенности стратегий](docs/strategies.md)
 
 ## Лицензия
 
-[MIT](LICENSE). Списки и фейки в `flowseal/` и веб-интерфейс в `web/` взяты из других проектов и распространяются по их лицензиям (тоже MIT), тексты лежат в этих папках.
+[MIT](LICENSE). Списки, фейки и Lua-файлы в `flowseal/` и веб-интерфейс в `web/` взяты из других проектов и распространяются по их лицензиям (тоже MIT), тексты лежат в этих папках.
