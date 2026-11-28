@@ -90,7 +90,7 @@ export const Header = () => {
               >
                 nfqws2
                 <Box component="span" color="primary.main">
-                  -flowseal
+                  -router
                 </Box>
               </Typography>
             </Link>

@@ -295,7 +295,7 @@ function AboutSection() {
         underline="hover"
         sx={{ display: 'inline-block', mt: 1.5, fontSize: 14 }}
       >
-        github.com/klaymm/nfqws2-flowseal
+        github.com/klaymm/nfqws2-router
       </Link>
     </Section>
   );

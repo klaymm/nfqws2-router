@@ -53,7 +53,7 @@ export const Footer = () => {
         }}
       >
         <GitHubIcon sx={{ fontSize: '1.2em' }} />
-        klaymm/nfqws2-flowseal
+        klaymm/nfqws2-router
       </Link>
 
       <Stack direction="row" spacing={1} alignItems="center">

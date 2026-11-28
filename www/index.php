@@ -1,13 +1,12 @@
 <?php
-// Серверная часть веб-интерфейса nfqws2-flowseal. Всё, что меняет роутер, делает утилита nfqws2-flowseal.
 
-const TOOL = '/opt/bin/nfqws2-flowseal';
-const STATE_DIR = '/opt/etc/nfqws2-flowseal';
+const TOOL = '/opt/bin/nfqws2-router';
+const STATE_DIR = '/opt/etc/nfqws2-router';
 const WEB_CONF = STATE_DIR . '/web.conf';
 const STRATEGIES_DIR = STATE_DIR . '/strategies';
 const LISTS_DIR = '/opt/etc/nfqws2/lists';
-const LOG = '/opt/var/log/nfqws2-flowseal.log';
-const LOCK = '/opt/var/run/nfqws2-flowseal.lock';
+const LOG = '/opt/var/log/nfqws2-router.log';
+const LOCK = '/opt/var/run/nfqws2-router.lock';
 const INIT = '/opt/etc/init.d/S51nfqws2';
 
 const PERSONAL_LISTS = ['user.list', 'exclude.list', 'ipset.list', 'ipset_exclude.list'];
@@ -27,8 +26,6 @@ function param(string $name): string
   return is_string($value) ? $value : '';
 }
 
-// Пароль хранится как "соль:sha256(соль+пароль)", пустая строка - вход без пароля.
-// Тот же формат пишет команда nfqws2-flowseal password
 function stored_password(): string
 {
   $conf = @file_get_contents(WEB_CONF);
@@ -132,7 +129,6 @@ function main(): void
       respond(['status' => 0, 'policies' => array_values(array_filter($result['output'], 'strlen'))]);
 
     case 'policy_set':
-      // Имя политики проверяет утилита: она есть в роутере и годится для конфига
       $mode = param('mode');
       if (!in_array($mode, ['all', 'only', 'except'], true)) {
         respond(['status' => 1, 'error' => 'mode'], 400);
@@ -159,7 +155,6 @@ function main(): void
       respond(run(INIT . ' ' . $action));
 
     case 'update':
-      // Обновление идёт в фоне: оно может перезапустить и сам веб-сервер
       if (is_dir(LOCK)) {
         respond(['status' => 1, 'error' => 'busy']);
       }

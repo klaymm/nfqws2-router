@@ -1,6 +1,6 @@
 {
-  "name": "nfqws2-flowseal",
-  "short_name": "nfqws2-flowseal",
+  "name": "nfqws2-router",
+  "short_name": "nfqws2-router",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0175C2",

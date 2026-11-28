@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 
-export const REPO_URL = 'https://github.com/klaymm/nfqws2-flowseal';
+export const REPO_URL = 'https://github.com/klaymm/nfqws2-router';
 const RAW_BUILD_CONF =
-  'https://raw.githubusercontent.com/klaymm/nfqws2-flowseal/main/build.conf';
+  'https://raw.githubusercontent.com/klaymm/nfqws2-router/main/build.conf';
 
 const parts = (version: string) =>
   version.split('.').map((n) => Number.parseInt(n, 10) || 0);

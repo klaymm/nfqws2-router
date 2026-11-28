@@ -38,7 +38,7 @@ function RouteComponent() {
         }}
       >
         <Typography variant="mono" color="text.secondary">
-          nfqws2-flowseal.log
+          nfqws2-router.log
         </Typography>
         <HelpTip title={t('log.help')} />
         <Box flex={1} />

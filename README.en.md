@@ -1,8 +1,8 @@
 [Русский](README.md) | [English](README.en.md)
 
-# nfqws2-flowseal
+# nfqws2-router
 
-![License](https://img.shields.io/github/license/klaymm/nfqws2-flowseal) ![Platform](https://img.shields.io/badge/platform-Keenetic%20%7C%20Netcraze-blue)
+![License](https://img.shields.io/github/license/klaymm/nfqws2-router) ![Platform](https://img.shields.io/badge/platform-Keenetic%20%7C%20Netcraze-blue)
 
 A build of nfqws2 for Keenetic and Netcraze routers that makes Discord, including voice channels, and YouTube work through the router. nfqws2 is a program from the [zapret2](https://github.com/bol-van/zapret2) project: it modifies the first packets of a connection so that the provider's blocking system does not recognize the site.
 
@@ -14,7 +14,7 @@ The bypass runs on the router itself, nothing needs to be installed on phones an
 - **Flowseal strategies** - including the new ALT14, FAKE TLS AUTO ALT4, YouTube WS and WS2
 - **Web interface** - change the strategy, add your own sites to `user.list`, set a password and turn on auto-update, unclear places have "?" hints
 - **Device selection** - all devices, only devices from the router's access policy, or all except them
-- **`nfqws2-flowseal` command** - the same over SSH
+- **`nfqws2-router` command** - the same over SSH
 - **Auto-update** - the build can update itself once a day
 
 ## Installation
@@ -22,7 +22,7 @@ The bypass runs on the router itself, nothing needs to be installed on phones an
 Entware, the package manager for routers ([in internal memory](https://help.keenetic.com/hc/en-us/articles/360021888880) or [on a USB drive](https://help.keenetic.com/hc/en-us/articles/360021214160)), and the "Netfilter subsystem kernel modules" component in the router's web interface are required. Log in to the router over SSH, type `exec sh` and run:
 
 ```
-opkg update && opkg install ca-certificates wget-ssl && wget -qO- https://raw.githubusercontent.com/klaymm/nfqws2-flowseal/main/install.sh | sh
+opkg update && opkg install ca-certificates wget-ssl && wget -qO- https://raw.githubusercontent.com/klaymm/nfqws2-router/main/install.sh | sh
 ```
 
 The script installs everything and asks about auto-update and a password for the web interface. If the first `opkg update` hangs for more than a minute, interrupt it (Ctrl+C) and run the command again.
@@ -32,18 +32,20 @@ The script installs everything and asks about auto-update and a password for the
 The web interface opens on port 90 of the router, for example `http://192.168.1.1:90`. There you can change the strategy if ALT11 does not help, add your own sites to `user.list`, set a password and turn on auto-update. The same is available over SSH:
 
 ```
-nfqws2-flowseal status              what is installed and whether nfqws2 is running
-nfqws2-flowseal strategy            list of strategies
-nfqws2-flowseal strategy alt5       switch to another strategy
-nfqws2-flowseal policy              router policies and device selection
-nfqws2-flowseal password off        log in without a password if it is forgotten
+nfqws2-router status              what is installed and whether nfqws2 is running
+nfqws2-router strategy            list of strategies
+nfqws2-router strategy alt5       switch to another strategy
+nfqws2-router policy              router policies and device selection
+nfqws2-router password off        log in without a password if it is forgotten
 ```
 
 Which devices to process is chosen on the "Strategy" tab: all, only devices from the router's access policy, or all except them. Do not edit the config by hand, the build overwrites it.
 
 ## Updating and removal
 
-A new version of the build is installed with `nfqws2-flowseal update`, and `nfqws2-flowseal update --check` shows what will change. To let the build update itself once a day, run `nfqws2-flowseal autoupdate on`, switch it off with `autoupdate off`. Everything can be removed with `nfqws2-flowseal remove`.
+To switch from the previous `nfqws2-flowseal` name, run the command in [Installation](#installation) once. It carries over your selected strategy, access settings, password and auto-update schedule.
+
+A new version of the build is installed with `nfqws2-router update`, and `nfqws2-router update --check` shows what will change. To let the build update itself once a day, run `nfqws2-router autoupdate on`, switch it off with `autoupdate off`. Everything can be removed with `nfqws2-router remove`.
 
 ## Limitations
 

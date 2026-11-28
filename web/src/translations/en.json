@@ -13,7 +13,7 @@
     "logout": "Log out",
     "password": "Password",
     "error": "Wrong password",
-    "forgot": "Forgot the password? Over SSH on the router run: nfqws2-flowseal password off"
+    "forgot": "Forgot the password? Over SSH on the router run: nfqws2-router password off"
   },
   "tabs": {
     "strategy": "Strategy",
@@ -147,7 +147,7 @@
     "theme_light": "Light",
     "theme_dark": "Dark",
     "password": "Password",
-    "password_help": "Protects this page. It is a separate password for this interface only, not the router one. If you forget it, run over SSH on the router: nfqws2-flowseal password off",
+    "password_help": "Protects this page. It is a separate password for this interface only, not the router one. If you forget it, run over SSH on the router: nfqws2-router password off",
     "password_on": "A password is set.",
     "password_off": "No password: anyone on your home network can open this page.",
     "new_password": "New password",
